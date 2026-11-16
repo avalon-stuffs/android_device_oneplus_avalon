@@ -107,8 +107,8 @@ module = ExtractUtilsModule(
 )
 
 add_generated_thermal_engine_config(
-    module,
-    horae_target_config='system_ext/etc/horae/horae_SM7675.conf',
+   module, min_temp=0, cpu_limit='boostCeiling',
+   horae_target_config='system_ext/etc/horae/horae_SM7675.conf',
 )
 
 if __name__ == '__main__':
