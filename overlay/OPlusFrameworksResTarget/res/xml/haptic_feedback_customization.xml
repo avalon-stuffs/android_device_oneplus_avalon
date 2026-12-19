@@ -4,10 +4,31 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <haptic-feedback-constants>
-    <!-- TOGGLE_OFF: LOW_TICK is tuned for drag textures and too faint on its own -->
+    <!-- TEXT_HANDLE_MOVE: keep rapid text selection ticks light so they don't compound -->
+    <constant id="9">
+        <vibration-effect>
+            <primitive-effect name="tick" scale="0.08" />
+        </vibration-effect>
+    </constant>
+
+    <!-- TOGGLE_OFF: boost off-resonance 85 Hz LOW_TICK so it remains distinct at low scale -->
     <constant id="22">
         <vibration-effect>
-            <primitive-effect name="tick" scale="0.3" />
+            <primitive-effect name="low_tick" scale="0.4" />
+        </vibration-effect>
+    </constant>
+
+    <!-- GESTURE_THRESHOLD_ACTIVATE: use a crisp light tick instead of a sharp click -->
+    <constant id="23">
+        <vibration-effect>
+            <primitive-effect name="tick" scale="0.12" />
+        </vibration-effect>
+    </constant>
+
+    <!-- GESTURE_THRESHOLD_DEACTIVATE: softer low tick when cancelling the gesture -->
+    <constant id="24">
+        <vibration-effect>
+            <primitive-effect name="low_tick" scale="0.09" />
         </vibration-effect>
     </constant>
 </haptic-feedback-constants>

@@ -31,6 +31,8 @@
  * SPDX-License-Identifier: BSD-3-Clause-Clear
  */
 
+#include <stddef.h>
+
 #include "effect.h"
 
 #define ARRAY_SIZE(a) (sizeof(a) / sizeof(*(a)))
@@ -40,7 +42,7 @@
 
 const struct effect_stream *get_effect_stream(uint32_t effect_id)
 {
-    int i;
+    size_t i;
 
     if ((effect_id & 0x8000) != 0) {
         effect_id = effect_id & 0x7fff;
