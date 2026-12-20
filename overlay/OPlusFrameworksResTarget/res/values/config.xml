@@ -308,4 +308,8 @@
         A 95,95 0 0,1 95,0
         Z
     </string>
+
+    <!-- Whether or not wcg (wide color gamut) should be enabled on this device,
+         we only enabled it while the device has ability of mixed color spaces composition -->
+    <bool name="config_enableWcgMode">true</bool>
 </resources>
