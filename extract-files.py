@@ -45,6 +45,12 @@ blob_fixups: blob_fixups_user_type = {
     'odm/etc/camera/CameraHWConfiguration.config': blob_fixup()
         # Expose AUX cameras
         .regex_replace('SystemCamera =  0;  0;  0;  0;  1;', 'SystemCamera =  0;  0;  0;  0;  0;'),
+    'odm/etc/camera/config/imx355': blob_fixup()
+        # Disable COUPLEHDR on telephoto (2x) to fix magenta tint in HDR bright photos
+        .regex_replace(
+            r'("Key": "COUPLEHDR_ENABLE",\n  "Value": ")1',
+            r'\g<1>0',
+        ),
     'odm/lib64/libAlgoProcess.so': blob_fixup()
         .replace_needed('android.hardware.graphics.common-V3-ndk.so', 'android.hardware.graphics.common-V7-ndk.so')
         .replace_needed('android.hardware.graphics.common-V4-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
