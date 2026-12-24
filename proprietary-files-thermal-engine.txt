@@ -7,3 +7,4 @@ odm/etc/temperature_profile/sys_thermal_control_config.xml:vendor/etc/charger_co
 system_ext/etc/horae/horae.conf;EXTRACT_ONLY
 system_ext/etc/horae/horae_SM7675.conf;EXTRACT_ONLY
 vendor/etc/thermal-engine.conf
+vendor/etc/thermal-engine.conf:vendor/etc/thermal-engine-performance.conf
