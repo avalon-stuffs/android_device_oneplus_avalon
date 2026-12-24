@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Whether the screen goes black before entering AOD and AOD fades in afterwards, so the
+         display's switch to its low-power doze mode happens while black. Unlike
+         config_displayBlanksAfterDoze, waking up from AOD isn't blanked. -->
+    <bool name="config_blankEnteringDoze">true</bool>
+</resources>
