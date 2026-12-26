@@ -117,16 +117,10 @@ module = ExtractUtilsModule(
 
 add_generated_thermal_engine_config(
     module,
-    min_temp=0,
+    # skin_cpu limits the CPU below this
+    min_temp=43,
     cpu_limit='boostCeiling',
     horae_target_config='system_ext/etc/horae/horae_SM7675.conf',
-    performance_cpu_limits={
-        # Just below the maximum: thermal-engine never writes an unlimited level,
-        # so limits left behind by the previous config would stay.
-        1: [1843200, 2572800, 2668800],
-        35: [1708800, 2361600, 2304000],
-        39: [1593600, 2188800, 2150400],
-    },
 )
 
 if __name__ == '__main__':
