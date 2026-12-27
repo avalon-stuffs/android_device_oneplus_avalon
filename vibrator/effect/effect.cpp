@@ -31,6 +31,9 @@
  * SPDX-License-Identifier: BSD-3-Clause-Clear
  */
 
+#include <cstddef>
+#include <cstdint>
+
 #include "effect.h"
 
 #define ARRAY_SIZE(a) (sizeof(a) / sizeof(*(a)))
@@ -38,23 +41,21 @@
 #include "standard_effect.h"
 #include "primitive_effect.h"
 
-const struct effect_stream *get_effect_stream(uint32_t effect_id)
+static const struct effect_stream *find_effect(const struct effect_stream *list, size_t count,
+                                               uint32_t effect_id)
 {
-    int i;
-
-    if ((effect_id & 0x8000) != 0) {
-        effect_id = effect_id & 0x7fff;
-
-        for (i = 0; i < ARRAY_SIZE(primitives); i++) {
-            if (effect_id == primitives[i].effect_id)
-                return &primitives[i];
-        }
-    } else {
-        for (i = 0; i < ARRAY_SIZE(effects); i++) {
-            if (effect_id == effects[i].effect_id)
-                return &effects[i];
-        }
+    for (size_t i = 0; i < count; i++) {
+        if (effect_id == list[i].effect_id)
+            return &list[i];
     }
 
     return NULL;
+}
+
+const struct effect_stream *get_effect_stream(uint32_t effect_id)
+{
+    if ((effect_id & 0x8000) != 0)
+        return find_effect(primitives, ARRAY_SIZE(primitives), effect_id & 0x7fff);
+
+    return find_effect(effects, ARRAY_SIZE(effects), effect_id);
 }
